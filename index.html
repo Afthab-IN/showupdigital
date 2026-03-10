@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShowUp Digital | Get Found. Get Booked.</title>
+    <meta name="description"
+        content="We build websites that get you found on Google and booked on WhatsApp — domain included, live in 10–15 days.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+<rect width='100' height='100' rx='12' fill='%230A0A14'/>
+<path d='M 20 30 L 50 5 L 80 30 L 80 42 L 50 17 L 20 42 Z' 
+fill='%23C9A84C'/>
+<path d='M 20 57 L 50 32 L 80 57 L 80 69 L 50 44 L 20 69 Z' 
+fill='%23C9A84C'/>
+<path d='M 20 83 L 50 58 L 80 83 L 80 94 L 50 69 L 20 94 Z' 
+fill='none' stroke='%23C9A84C' stroke-width='3'/>
+</svg>">
+    <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+<rect width='100' height='100' rx='12' fill='%230A0A14'/>
+<path d='M 20 30 L 50 5 L 80 30 L 80 42 L 50 17 L 20 42 Z' 
+fill='%23C9A84C'/>
+<path d='M 20 57 L 50 32 L 80 57 L 80 69 L 50 44 L 20 69 Z' 
+fill='%23C9A84C'/>
+<path d='M 20 83 L 50 58 L 80 83 L 80 94 L 50 69 L 20 94 Z' 
+fill='none' stroke='%23C9A84C' stroke-width='3'/>
+</svg>">
+    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,300..700;1,300..700&display=swap"
+        rel="stylesheet">
+
+    <script>
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        window.scrollTo(0, 0);
+    </script>
+</head>
+
+<body>
+    <!-- CUSTOM CURSOR -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="loader-content">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+                <path class="draw-path" d="M 20 30 L 50 5 L 80 30 L 80 42 L 50 17 L 20 42 Z" fill="none"
+                    stroke="var(--primary)" stroke-width="2" />
+                <path class="draw-path" d="M 20 57 L 50 32 L 80 57 L 80 69 L 50 44 L 20 69 Z" fill="none"
+                    stroke="var(--primary)" stroke-width="2" />
+                <path class="draw-path" d="M 20 83 L 50 58 L 80 83 L 80 94 L 50 69 L 20 94 Z" fill="none"
+                    stroke="var(--primary)" stroke-width="3" />
+            </svg>
+            <div class="loader-line-container">
+                <div class="loader-line"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BASE GRID BACKGROUND -->
+    <div class="body-grid-bg"></div>
+    <!-- GLOBAL 3D CANVAS -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- AMBIENT BACKGROUND GLOWS -->
+    <div class="ambient-glow top-right"></div>
+    <div class="ambient-glow bottom-left"></div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <div class="logo-mark">
+                    <svg viewBox="0 0 100 100" width="26" height="26">
+                        <path d="M 20 30 L 50 5 L 80 30 L 80 42 L 50 17 L 20 42 Z" fill="var(--primary)" />
+                        <path d="M 20 57 L 50 32 L 80 57 L 80 69 L 50 44 L 20 69 Z" fill="var(--primary)" />
+                        <path d="M 20 83 L 50 58 L 80 83 L 80 94 L 50 69 L 20 94 Z" fill="none" stroke="var(--primary)"
+                            stroke-width="3" />
+                    </svg>
+                </div>
+                <span class="logo-text" style="margin-left: 2px;">ShowUp <span class="logo-accent">Digital</span></span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#portfolio">Our Work</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <a href="#contact" class="btn btn-primary nav-btn">Get Your Website</a>
+
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Our Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="https://www.instagram.com/showupdigital_" target="_blank">Instagram</a>
+        <a href="#contact" class="btn btn-primary" style="margin-top: 20px;">Get Your Website</a>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">We Build Websites for Businesses That Mean Business</div>
+                <h1 class="hero-title">Your next client is<br>searching for you <span
+                        style="color: var(--primary);">right now.</span></h1>
+                <p class="hero-subtitle">
+                    We build websites that get you found on Google and booked on WhatsApp — domain included, live in
+                    10–15 days.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Get Your Website</a>
+                    <a href="https://demo-website-by-afthab.netlify.app" target="_blank" class="btn btn-outline">See
+                        Live Demo</a>
+                </div>
+                <div style="margin-top: 25px;">
+                    <span style="font-size: 0.9rem; color: var(--text-muted);">Prefer to message directly? </span>
+                    <a href="https://wa.me/919500091029" target="_blank"
+                        style="font-size: 0.9rem; color: var(--primary); text-decoration: none; font-weight: 500;">Chat
+                        on WhatsApp &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS COUNTER -->
+    <section class="stats section"
+        style="padding: 40px 0; border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); background: var(--bg-card);">
+        <div class="container">
+            <div class="stats-grid"
+                style="display: flex; justify-content: space-around; text-align: center; flex-wrap: wrap; gap: 30px;">
+                <div class="stat-item">
+                    <h3 class="stat-number" data-target="1"
+                        style="font-size: clamp(2rem, 7vw, 3.5rem); color: var(--primary); font-family: var(--font-heading);">
+                        0</h3>
+                    <p
+                        style="color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; font-weight: bold;">
+                        Site Live</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="stat-number-text" data-target="10–15"
+                        style="font-size: clamp(2rem, 7vw, 3.5rem); color: var(--primary); font-family: var(--font-heading);">
+                        10–15</h3>
+                    <p
+                        style="color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; font-weight: bold;">
+                        Days to Delivery</p>
+                </div>
+                <div class="stat-item" style="display: flex; flex-direction: column; align-items: center;">
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 5px;">
+                        <h3 class="stat-number" data-target="100"
+                            style="font-size: clamp(2rem, 7vw, 3.5rem); color: var(--primary); font-family: var(--font-heading);">
+                            0</h3>
+                        <span
+                            style="font-size: clamp(2rem, 7vw, 3.5rem); color: var(--primary); font-family: var(--font-heading);">%</span>
+                    </div>
+                    <p
+                        style="color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; font-weight: bold;">
+                        Client Ownership</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- INFINITE MARQUEE -->
+    <div class="marquee-section">
+        <div class="marquee-track">
+            <div class="marquee-item">✦ DOMAIN INCLUDED ✦ 10–15 DAY TURNAROUND ✦ WHATSAPP BOOKINGS ✦ GOOGLE OPTIMIZED ✦
+                NO MONTHLY FEES ✦ SSL INCLUDED
+            </div>
+            <div class="marquee-item">✦ DOMAIN INCLUDED ✦ 10–15 DAY TURNAROUND ✦ WHATSAPP BOOKINGS ✦ GOOGLE OPTIMIZED ✦
+                NO MONTHLY FEES ✦ SSL INCLUDED
+            </div>
+            <div class="marquee-item">✦ DOMAIN INCLUDED ✦ 10–15 DAY TURNAROUND ✦ WHATSAPP BOOKINGS ✦ GOOGLE OPTIMIZED ✦
+                NO MONTHLY FEES ✦ SSL INCLUDED
+            </div>
+            <div class="marquee-item">✦ DOMAIN INCLUDED ✦ 10–15 DAY TURNAROUND ✦ WHATSAPP BOOKINGS ✦ GOOGLE OPTIMIZED ✦
+                NO MONTHLY FEES ✦ SSL INCLUDED
+            </div>
+        </div>
+    </div>
+
+    <!-- PROBLEM SECTION -->
+    <section class="problem section bg-alt">
+        <div class="container">
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24">
+                            </path>
+                            <line x1="1" y1="1" x2="23" y2="23"></line>
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Invisible online</h3>
+                    <p class="card-desc">Clients can't find you on Google when they're searching for your services.
+                    </p>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            <line x1="9" y1="10" x2="15" y2="10"></line>
+                            <line x1="12" y1="7" x2="12" y2="13"></line>
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Lost bookings</h3>
+                    <p class="card-desc">No way to capture late-night enquiries while you sleep.</p>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Wasted time</h3>
+                    <p class="card-desc">Hours spent on back-and-forth WhatsApp messages explaining packages.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTION SECTION -->
+    <section class="solution section text-center">
+        <div class="container section-header">
+            <h2 class="section-title">ShowUp Digital fixes all three.</h2>
+            <p class="section-subtitle">We build you a website with your portfolio, services, packages, and a
+                WhatsApp booking form. Clients find you, book you, and their details land in your phone instantly.
+            </p>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works section bg-alt">
+        <div class="container">
+            <h2 class="section-title text-center" style="margin-bottom: 50px;">How It Works</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3 class="card-title">Share Your details</h3>
+                    <p class="card-desc">You share your business details, packages, and photos with us.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3 class="card-title">We Build It</h3>
+                    <p class="card-desc">We design and build your completely custom site in 10–15 days.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3 class="card-title">Launch & Get Booked</h3>
+                    <p class="card-desc">You go live, get found on Google, and start getting booked on WhatsApp.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="why-us section">
+        <div class="container">
+            <div class="split-grid">
+                <div class="split-content">
+                    <h2 class="section-title">Why choose us?</h2>
+                    <ul class="check-list">
+                        <li>We specialise in service businesses — we understand your clients</li>
+                        <li>Live in 10–15 days, not months</li>
+                        <li>WhatsApp booking form built in — enquiries land in your phone instantly</li>
+                        <li>You own your website fully — no monthly platform fees</li>
+                        <li>Domain registration included — registered in your name, we handle the setup</li>
+                        <li>We handle everything — design, content, launch. You just approve.</li>
+                    </ul>
+                </div>
+                <div class="split-image"
+                    style="background-color: transparent; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+                    <div class="mock-phone"
+                        style="width: 100%; max-width: 320px; background: #0A0A10; border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.5);">
+                        <!-- Messages -->
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <!-- Incoming 1 -->
+                            <div
+                                style="align-self: flex-start; background: #1A1A24; padding: 12px 16px; border-radius: 12px 12px 12px 4px; max-width: 85%; border: 1px solid rgba(255,255,255,0.05);">
+                                <p style="font-size: 0.9rem; color: #eee; margin: 0; line-height: 1.4;">Hi! I found your
+                                    studio on Google 🙏 <br>I'd love to book a bridal package for March.</p>
+                            </div>
+
+                            <!-- Incoming 2 -->
+                            <div
+                                style="align-self: flex-start; background: #1A1A24; padding: 12px 16px; border-radius: 4px 12px 12px 12px; max-width: 85%; border: 1px solid rgba(255,255,255,0.05);">
+                                <p style="font-size: 0.9rem; color: #eee; margin: 0; line-height: 1.4;">Can I see your
+                                    pricing and availability?</p>
+                            </div>
+
+                            <!-- Outgoing 3 -->
+                            <div
+                                style="align-self: flex-end; background: #005c4b; padding: 12px 16px; border-radius: 12px 12px 4px 12px; max-width: 85%; margin-top: 8px;">
+                                <p style="font-size: 0.9rem; color: #fff; margin: 0; line-height: 1.4;">Hi! Thanks for
+                                    reaching out 😊 <br>Here's our packages link — let's book you in!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Caption -->
+                    <p
+                        style="color: var(--primary); font-size: 0.85rem; font-style: italic; margin-top: 20px; font-weight: 500;">
+                        This is what happens when your site works.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI CALCULATOR -->
+    <section class="section" id="roi-calculator"
+        style="background: var(--bg-card); border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05);">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Are you losing money?</h2>
+                <p class="section-subtitle">Calculate how much revenue you are missing every month without a dedicated
+                    booking website.</p>
+            </div>
+            <div class="calculator-container"
+                style="max-width: 800px; margin: 0 auto; background: var(--bg-alt); padding: clamp(15px, 4vw, 40px); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+
+                <div style="margin-bottom: 30px;">
+                    <label for="monthly-views"
+                        style="display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 10px; color: var(--text-main);">
+                        <span>Estimated Instagram/Google Views per month:</span>
+                        <span id="views-val" style="color: var(--primary);">1,000</span>
+                    </label>
+                    <input type="range" id="monthly-views" min="100" max="10000" step="100" value="1000"
+                        style="width: 100%; cursor: pointer;">
+                </div>
+
+                <div style="margin-bottom: 40px;">
+                    <label for="client-value"
+                        style="display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 10px; color: var(--text-main);">
+                        <span>Average profit per client (LKR):</span>
+                        <span id="value-val" style="color: var(--primary);">LKR 15,000</span>
+                    </label>
+                    <input type="range" id="client-value" min="5000" max="300000" step="5000" value="15000"
+                        style="width: 100%; cursor: pointer;">
+                </div>
+
+                <div class="calculator-results"
+                    style="background: rgba(0,0,0,0.3); padding: clamp(15px, 4vw, 40px); border-radius: 8px; text-align: center; border: 1px dashed var(--primary);">
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 10px;">If a website converts
+                        just 2% more of those visitors...</p>
+                    <h3 style="font-size: clamp(1.4rem, 5vw, 2.5rem); color: #fff; margin-bottom: 5px;">You are losing
+                        <span id="lost-revenue" style="color: #ff4b4b;">LKR 300,000</span> /mo
+                    </h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); font-style: italic;">(That's <span
+                            id="lost-annual" style="color: #fff;">LKR 3,600,000</span> a year left on the table)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES PAGE -->
+    <section class="services-page section bg-alt" id="services">
+        <div class="container">
+            <h2 class="section-title text-center" style="margin-bottom: 50px;">Everything You Need. Nothing You
+                Don't.</h2>
+
+            <div class="services-list-grid">
+                <div class="service-box modal-trigger" data-modal="service-web"
+                    style="display: flex; flex-direction: column; min-height: 200px;">
+                    <div class="service-box-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                        <h3 class="card-title">Website Design & Development</h3>
+                    </div>
+                    <p class="card-desc">Clean, mobile-friendly websites built specifically for service businesses.
+                        Your portfolio, services, packages — all in one place. <span
+                            style="color: var(--primary); font-size: 0.9rem; display: block; margin-top: 10px;">Click to
+                            learn more &rarr;</span></p>
+                </div>
+
+                <div class="service-box modal-trigger" data-modal="service-booking"
+                    style="display: flex; flex-direction: column; min-height: 200px;">
+                    <div class="service-box-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                            </path>
+                        </svg>
+                        <h3 class="card-title">WhatsApp Booking Form</h3>
+                    </div>
+                    <p class="card-desc">Every site includes a booking form that fires client details straight to
+                        your WhatsApp. No back-and-forth. Enquiries land in your phone instantly. <span
+                            style="color: var(--primary); font-size: 0.9rem; display: block; margin-top: 10px;">Click to
+                            learn more &rarr;</span></p>
+                </div>
+
+                <div class="service-box modal-trigger" data-modal="service-seo"
+                    style="display: flex; flex-direction: column; min-height: 200px;">
+                    <div class="service-box-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <h3 class="card-title">Google Visibility Setup</h3>
+                    </div>
+                    <p class="card-desc">We build your site with the right structure, headings, and page titles so
+                        Google can find and index your business from day one. <span
+                            style="color: var(--primary); font-size: 0.9rem; display: block; margin-top: 10px;">Click to
+                            learn more &rarr;</span></p>
+                </div>
+
+                <div class="service-box modal-trigger" data-modal="service-maintenance"
+                    style="display: flex; flex-direction: column; min-height: 200px;">
+                    <div class="service-box-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                            <path d="M21.5 2v6h-6M2.13 15.57a10 10 0 1 0 3.43-11.13L2.5 8"></path>
+                        </svg>
+                        <h3 class="card-title">Ongoing Maintenance (optional)</h3>
+                    </div>
+                    <p class="card-desc">Small monthly fee. We keep your site updated, fast, and secure. You focus
+                        on your clients. We handle the tech. <span
+                            style="color: var(--primary); font-size: 0.9rem; display: block; margin-top: 10px;">Click to
+                            learn more &rarr;</span></p>
+                </div>
+            </div>
+
+            <!-- PRICING CARDS ROW -->
+            <div class="pricing-teaser"
+                style="margin-top: 60px; padding-top: 60px; border-top: 1px dashed rgba(255,255,255,0.1); display: block; width: 100%;">
+                <!-- Free review banner -->
+                <div
+                    style="width: 100%; padding: 20px; border: 1px solid var(--primary); border-radius: 8px; margin-bottom: 40px; text-align: center; background: rgba(201,168,76,0.1);">
+                    <p style="color: var(--text-main); font-size: 0.95rem; margin: 0; font-weight: 500;"><span
+                            style="color: var(--primary);">✦</span> Not sure where to start? Send us your Instagram page
+                        and we'll <strong>review it for FREE</strong> — and tell you exactly what your website needs. No
+                        obligation.</p>
+                </div>
+
+
+                <div
+                    style="background: var(--primary); color: #000; font-weight: bold; text-align: center; width: 100%; padding: 15px 30px; border-radius: 8px; font-size: 1rem; margin-bottom: 40px;">
+                    🌐 Domain Included in All Packages — We register your domain in your name. You own it. No extra
+                    cost.
+                </div>
+
+                <div class="pricing-cards-grid"
+                    style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px;">
+
+                    <div class="service-box pricing-trigger" data-package="basic"
+                        style="cursor:pointer; text-align:center; padding:35px 25px;">
+                        <h3
+                            style="font-family:var(--font-heading); color:var(--text-muted); letter-spacing:2px; margin-bottom:10px;">
+                            BASIC</h3>
+                        <div style="font-size:2rem; font-weight:bold; color:#fff; margin-bottom:8px;">LKR 15,000</div>
+                        <p style="color:var(--text-muted); font-size:0.85rem; margin-top:4px; margin-bottom:8px;">(~$50
+                            USD)</p>
+                        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;">Get online today —
+                            clean, simple, effective</p>
+                        <button class="btn btn-outline" style="width:100%;">View Details</button>
+                    </div>
+
+                    <div class="service-box pricing-trigger" data-package="starter"
+                        style="cursor:pointer; text-align:center; padding:35px 25px;">
+                        <h3
+                            style="font-family:var(--font-heading); color:var(--text-muted); letter-spacing:2px; margin-bottom:10px;">
+                            STARTER</h3>
+                        <div style="font-size:2rem; font-weight:bold; color:#fff; margin-bottom:8px;">LKR 30,000</div>
+                        <p style="color:var(--text-muted); font-size:0.85rem; margin-top:4px; margin-bottom:8px;">(~$100
+                            USD)</p>
+                        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;">A proper website with
+                            your work on display</p>
+                        <button class="btn btn-outline" style="width:100%;">View Details</button>
+                    </div>
+
+                    <div class="service-box pricing-trigger" data-package="professional"
+                        style="cursor:pointer; text-align:center; padding:35px 25px; border:1px solid var(--primary); position:relative;">
+                        <div
+                            style="position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--primary); color:#000; font-size:0.75rem; font-weight:bold; padding:4px 14px; border-radius:20px; letter-spacing:1px;">
+                            MOST POPULAR</div>
+                        <h3
+                            style="font-family:var(--font-heading); color:var(--text-muted); letter-spacing:2px; margin-bottom:10px;">
+                            PROFESSIONAL</h3>
+                        <div style="font-size:2rem; font-weight:bold; color:#fff; margin-bottom:8px;">LKR 60,000</div>
+                        <p style="color:var(--text-muted); font-size:0.85rem; margin-top:4px; margin-bottom:8px;">(~$200
+                            USD)</p>
+                        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;">Everything you need to
+                            stand out and get booked</p>
+                        <button class="btn btn-primary" style="width:100%;">View Details</button>
+                    </div>
+
+                    <div class="service-box pricing-trigger" data-package="premium"
+                        style="cursor:pointer; text-align:center; padding:35px 25px;">
+                        <h3
+                            style="font-family:var(--font-heading); color:var(--text-muted); letter-spacing:2px; margin-bottom:10px;">
+                            PREMIUM</h3>
+                        <div style="font-size:2rem; font-weight:bold; color:#fff; margin-bottom:8px;">LKR 100,000</div>
+                        <p style="color:var(--text-muted); font-size:0.85rem; margin-top:4px; margin-bottom:8px;">(~$330
+                            USD)</p>
+                        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;">A complete luxury
+                            website — every feature, nothing held back</p>
+                        <button class="btn btn-outline" style="width:100%;">View Details</button>
+                    </div>
+
+                </div>
+                <!-- Domain Information Box -->
+                <div
+                    style="width: 100%; margin-top: 40px; margin-bottom: 20px; padding: 30px; border-left: 4px solid var(--primary); background: rgba(0,0,0,0.2); border-radius: 0 8px 8px 0;">
+                    <h3 style="font-family: var(--font-heading); font-size: 1.2rem; color: #fff; margin-bottom: 15px;">
+                        🌐 Domain Name — Included in All Packages</h3>
+                    <p style="color: var(--text-main); font-size: 0.95rem; margin-bottom: 15px;">Every package includes
+                        1 year of domain registration at no extra cost.</p>
+                    <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.95rem; line-height: 1.6;">
+                        <li style="margin-bottom: 8px; color: var(--text-muted);"><span
+                                style="color: var(--primary); margin-right: 8px;">✦</span> Registered in your name — you
+                            own it completely, not us</li>
+                        <li style="margin-bottom: 8px; color: var(--text-muted);"><span
+                                style="color: var(--primary); margin-right: 8px;">✦</span> You choose your domain name
+                            (e.g. yourstudio.com or yourstudio.lk)</li>
+                        <li style="margin-bottom: 8px; color: var(--text-muted);"><span
+                                style="color: var(--primary); margin-right: 8px;">✦</span> We handle the full setup for
+                            you</li>
+                        <li style="margin-bottom: 8px; color: var(--text-muted);"><span
+                                style="color: var(--primary); margin-right: 8px;">✦</span> After year 1, renewal is
+                            simple and paid directly by you</li>
+                        <li style="margin-bottom: 8px; color: var(--text-muted);"><span
+                                style="color: var(--primary); margin-right: 8px;">✦</span> Typical renewal cost:
+                            $10–15/year (~LKR 3,000–4,500 per year)</li>
+                        <li style="margin-bottom: 8px; color: var(--text-muted);"><span
+                                style="color: var(--primary); margin-right: 8px;">✦</span> You can renew for 1 year or
+                            up to 10 years at a time — your choice</li>
+                        <li style="margin-bottom: 8px; color: var(--text-muted);"><span
+                                style="color: var(--primary); margin-right: 8px;">✦</span> No monthly fees — just a
+                            simple yearly renewal when it is due</li>
+                    </ul>
+                </div>
+
+                <div
+                    style="width: 100%; padding: 20px; border: 1px solid rgba(201,168,76,0.3); border-radius: 8px; margin-top: 40px; text-align: center; background: rgba(0,0,0,0.2);">
+                    <p style="color: var(--text-main); font-size: 0.95rem; margin: 0; font-weight: 500;">Every package
+                        includes: Domain registration &middot; SSL security (https://) &middot; Mobile responsive
+                        &middot; No monthly platform fees
+                        &middot; You own everything</p>
+                </div>
+
+                <p style="text-align: center; margin-top: 40px; color: var(--text-muted);">Not sure which is right for
+                    you? <a href="#contact" class="pricing-contact-link"
+                        style="color: var(--primary); text-decoration: underline;">Message us</a> and we'll advise.</p>
+                <p style="text-align: center; margin-top: 15px; color: var(--text-muted); font-size: 0.9rem;">
+                    <span style="color: var(--primary);">✦</span> Need something specific? We also build fully custom
+                    packages tailored to your exact needs and budget. <a href="#contact" class="pricing-contact-link"
+                        style="color: var(--primary); text-decoration: underline;">Message us</a> and let's talk.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SERVICE MODALS (Hidden by default) -->
+    <div id="service-modal-container" class="lightbox">
+        <div class="lightbox-content" style="max-width: 600px;">
+            <span class="lightbox-close service-close">&times;</span>
+            <div id="service-modal-body">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+    <!-- PORTFOLIO PAGE -->
+    <section class="portfolio section" id="portfolio">
+        <div class="container section-header text-center">
+            <h2 class="section-title">Our Work</h2>
+            <p class="section-subtitle">One site live. More coming. Here's what we can do for yours.</p>
+        </div>
+        <div class="container">
+            <div class="portfolio-grid">
+
+                <div class="portfolio-card">
+                    <div class="portfolio-image-wrap">
+                        <!-- Abstract mockup representation -->
+                        <a href="https://demo-website-by-afthab.netlify.app" target="_blank"
+                            style="text-decoration: none; display: block;">
+                            <div
+                                style="width:100%; height:250px; background: linear-gradient(135deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%); border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:15px; border: 1px solid rgba(201,168,76,0.3);">
+                                <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#C9A84C"
+                                    stroke-width="1.5">
+                                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                                </svg>
+                                <p style="color:#C9A84C; font-size:0.85rem; letter-spacing:2px; font-weight:600;">
+                                    LIVE DEMO SITE</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="portfolio-info">
+                        <span class="portfolio-tag">Bridal Studio • Live Demo</span>
+                        <h3 class="card-title">Bridal Studio Demo Website</h3>
+                        <p class="card-desc">A premium portfolio site capturing instant WhatsApp bookings.</p>
+                        <a href="https://demo-website-by-afthab.netlify.app" target="_blank" class="btn btn-primary"
+                            style="margin-top:20px; width:100%;">View Live Demo</a>
+                    </div>
+                </div>
+
+                <!-- Placeholder for future work -->
+                <div class="portfolio-card placeholder-card">
+                    <div class="portfolio-info" style="text-align:center; padding: 60px 20px;">
+                        <div style="color:var(--primary); font-size:2rem; margin-bottom:15px;">+</div>
+                        <h3 class="card-title">Your Business Could Be Here</h3>
+                        <p class="card-desc">We're taking on new clients right now at a special early rate.</p>
+                        <a href="#contact" class="btn btn-primary" style="margin-top: 20px;">Get Your Website</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials section bg-alt text-center">
+        <div class="container section-header">
+            <h2 class="section-title">Client Results Coming Soon</h2>
+            <p class="section-subtitle">We're currently building our portfolio.
+                Be one of our first clients and get a heavily discounted rate.</p>
+            <a href="#contact" class="btn btn-primary" style="margin-top: 20px; display: inline-block;">Claim Your
+                Spot</a>
+        </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section class="about section" id="about">
+        <div class="container">
+            <div class="split-grid">
+                <div class="about-image-placeholder">
+                    <div class="founder-box"
+                        style="display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; min-height: 350px; background: rgba(0, 0, 0, 0.2); border-radius: 12px; overflow: hidden; border: 1px solid rgba(201,168,76,0.5);">
+                        <img src="images/afthab-profile.jpg" alt="Syed Afthab Hussain"
+                            style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+                    </div>
+                </div>
+                <div class="about-content">
+                    <h2 class="section-title" style="text-align: left;">Hi, I'm Afthab.</h2>
+                    <p class="card-desc" style="font-size: 1.1rem; line-height: 1.8; text-align: justify;">
+                        I'm a traveller who has explored 12 different countries, with a deep passion for experiencing
+                        diverse cultures and building meaningful connections. With my background in aviation and
+                        customer service, I understand exactly what it takes to serve clients at the highest level and
+                        deliver seamless experiences.
+                    </p>
+                    <p class="card-desc"
+                        style="font-size: 1.1rem; line-height: 1.8; text-align: justify; margin-top:20px;">
+                        I started ShowUp Digital for one simple reason: too many great service businesses remain
+                        invisible online. Not because their work isn't incredible, but because their website fails to
+                        reflect their true value.
+                    </p>
+                    <p class="card-desc"
+                        style="font-size: 1.1rem; line-height: 1.8; text-align: justify; margin-top:20px;">
+                        Taking the same dedication I bring to my travels and career, I build premium, high-performing
+                        websites specifically for service businesses—salons, bridal studios, clinics, and tutors. Sites
+                        that get you found on Google and seamlessly turn visitors into WhatsApp bookings. While you
+                        focus on delivering amazing experiences to your clients, your site works for you 24/7.
+                    </p>
+                    <div style="display: flex; gap: 12px; margin-top: 25px; flex-wrap: wrap;">
+                        <a href="https://wa.me/919500091029" target="_blank" class="btn btn-primary"
+                            style="display: inline-flex; justify-content: center; padding: 12px 24px;">Chat on WhatsApp
+                            &rarr;</a>
+                        <a href="https://www.instagram.com/_a.f.t.h.a.b__" target="_blank" class="btn btn-outline"
+                            style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px;">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq section" id="faq" style="background: var(--bg-alt);">
+        <div class="container section-header text-center">
+            <h2 class="section-title">Common Questions</h2>
+            <p class="section-subtitle">Everything you need to know before we start.</p>
+        </div>
+        <div class="container" style="max-width: 800px;">
+            <div class="faq-list">
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Is a domain name included?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes — a domain name is included in all packages at no extra cost. We register it in your name
+                            so you own it completely from day one.</p>
+                        <p style="margin-top: 10px;">You choose your domain name (e.g. yourstudio.com or yourstudio.lk)
+                            and we handle the full setup.</p>
+                        <p style="margin-top: 10px;">After the first year, renewal is a simple yearly payment made
+                            directly by you — typically $10–15 per year (~LKR 3,000–4,500). You can renew for 1 year or
+                            up to 10 years at a time.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Do I own the website?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, 100%. Once it's paid for and launched, you have complete ownership. No hidden platform
+                            fees or ransom situations.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What if I need updates later?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer an optional low-cost monthly maintenance package where we handle all updates,
+                            security, and text/image changes for you. Alternatively, we can teach you how to update it
+                            yourself.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How long does it take to build?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Typically 10–15 days from when you send us your details and photos. We always aim to deliver
+                            sooner — the faster you send us your content, the faster we launch.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How much does it cost?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Packages start from LKR 15,000. We'll give you an exact quote after a quick chat about what
+                            your business needs. No obligation.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Do I need any technical knowledge?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>None at all. You send us your photos and details on WhatsApp. We handle everything — design,
+                            content, and launch. You just review and approve.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How does payment work?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Simple. 50% upfront before we start, and 50% on delivery once you've approved your site. No
+                            hidden fees. The full amount is agreed before we begin — no surprises.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section class="contact section bg-alt" id="contact">
+        <div class="container section-header text-center">
+            <h2 class="section-title">Let's get you online</h2>
+            <p class="section-subtitle">Fill in your details and message us directly on WhatsApp.<br>
+                <span style="color: var(--primary); font-size: 0.9rem; display: block; margin-top: 10px;">Currently
+                    accepting 3 new clients this month.</span>
+            </p>
+        </div>
+        <div class="container">
+            <div class="contact-wrapper">
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="business">Business Name</label>
+                            <input type="text" id="business" name="business" placeholder="Your Business" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="whatsapp">WhatsApp Number</label>
+                            <input type="tel" id="whatsapp" name="whatsapp" placeholder="e.g. +94 77 123 4567" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="type">Type of Business</label>
+                            <input type="text" id="type" name="type" placeholder="Salon, Studio, etc." required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="package">Which package interests you?</label>
+                        <select id="package" name="package" required>
+                            <option value="" disabled selected>Select a package...</option>
+                            <option value="Basic — LKR 15,000 (Domain Included)">Basic — LKR 15,000 (Domain Included)
+                            </option>
+                            <option value="Starter — LKR 30,000 (Domain Included)">Starter — LKR 30,000 (Domain
+                                Included)</option>
+                            <option value="Professional — LKR 60,000 (Domain Included)">Professional — LKR 60,000
+                                (Domain Included)</option>
+                            <option value="Premium — LKR 100,000 (Domain Included)">Premium — LKR 100,000 (Domain
+                                Included)</option>
+                            <option value="Custom package — let's talk">Custom package — let's talk</option>
+                            <option value="Not sure yet — advise me">Not sure yet — advise me</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="4"
+                            placeholder="Tell us about your business and goals..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary"
+                        style="width: 100%; justify-content: center; margin-top:10px;">Let's Talk</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-mark">
+                            <svg viewBox="0 0 100 100" width="26" height="26">
+                                <path d="M 20 30 L 50 5 L 80 30 L 80 42 L 50 17 L 20 42 Z" fill="var(--primary)" />
+                                <path d="M 20 57 L 50 32 L 80 57 L 80 69 L 50 44 L 20 69 Z" fill="var(--primary)" />
+                                <path d="M 20 83 L 50 58 L 80 83 L 80 94 L 50 69 L 20 94 Z" fill="none"
+                                    stroke="var(--primary)" stroke-width="3" />
+                            </svg>
+                        </div>
+                        <span class="logo-text" style="margin-left: 2px;">ShowUp <span
+                                class="logo-accent">Digital</span></span>
+                    </div>
+                    <p class="footer-tagline">Get Found. Get Booked.</p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Navigate</h4>
+                    <a href="#home">Home</a>
+                    <a href="#services">Services</a>
+                    <a href="#portfolio">Portfolio</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Connect</h4>
+                    <a href="mailto:showupdigital@yahoo.com">showupdigital@yahoo.com</a>
+                    <a href="https://demo-website-by-afthab.netlify.app" target="_blank">View Demo Site</a>
+                    <a href="https://www.instagram.com/showupdigital_" target="_blank">Follow on Instagram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ShowUp Digital. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FULL PORTFOLIO LIGHTBOX REMOVED -->
+
+    <!-- WHATSAPP FAB -->
+    <a href="https://wa.me/919500091029" target="_blank" class="whatsapp-fab" title="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="white">
+            <path
+                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.573-.981-.342-1.677-.636-2.756-2.356-2.839-2.47-.083-.113-.675-.91-.675-1.734 0-.825.426-1.229.58-1.396.154-.167.336-.208.45-.208.113 0 .226 0 .324.004.1.006.234-.038.365.283.132.32.451 1.112.49 1.19.04.075.067.166.015.27-.052.105-.078.172-.156.262-.078.091-.163.197-.233.275-.078.087-.16.182-.07.337.091.155.405.674.872 1.092.604.538 1.115.704 1.27.781.154.079.245.064.336-.04.091-.105.394-.462.5-.623.104-.158.209-.133.348-.079.14.053.882.42 1.033.496.152.076.253.114.289.176.037.063.037.37-.107.775z" />
+        </svg>
+    </a>
+
+
+    <!-- PRICING MODAL -->
+    <div id="pricingModal"
+        style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:99999; align-items:center; justify-content:center; padding:20px;">
+        <div
+            style="background:#0A0A14; border:1px solid rgba(201,168,76,0.3); border-radius:16px; max-width:520px; width:100%; max-height:85vh; overflow-y:auto; padding:35px 25px; position:relative;">
+            <button id="pricingModalClose"
+                style="position:absolute; top:15px; right:20px; background:none; border:none; color:#fff; font-size:1.5rem; cursor:pointer;">&times;</button>
+            <h3 id="pricingModalName"
+                style="font-family:var(--font-heading); color:var(--primary); font-size:1.5rem; margin-bottom:5px;">
+            </h3>
+            <div id="pricingModalPrice" style="font-size:2rem; font-weight:bold; color:#fff; margin-bottom:5px;"></div>
+            <p id="pricingModalTagline" style="color:var(--text-muted); margin-bottom:25px;"></p>
+            <div id="pricingModalFeatures"></div>
+            <a href="#contact" id="pricingModalBtn" class="btn btn-primary"
+                style="width:100%; margin-top:25px; text-decoration:none; display:flex; justify-content:center;">Get
+                Started</a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="script.js?v=4"></script>
+</body>
+
+</html>
